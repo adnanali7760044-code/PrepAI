@@ -1,0 +1,83 @@
+
+/* Global styles for PrepAI */
+
+/* Self-hosted fonts, so they work even without internet access to Google Fonts:
+   Playfair Display for headings, Figtree for text, JetBrains Mono for code. */
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Liquid Glass design system (reusable classes + liquid background) */
+@import "./styles/liquid-glass.css";
+
+:root {
+  --font-heading: "Playfair Display Variable", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree Variable", Figtree, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+html {
+  min-width: 320px;
+  background-color: #E9CECA;
+  color-scheme: light;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-weight: 400;
+  /* Playfair's default figures hang below the line; lining figures read better. */
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Code, terminal output and editor content use the monospace font only. */
+code,
+kbd,
+pre,
+samp,
+.prepai-mono {
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-variant-numeric: normal;
+}
+
+/* Form controls don't inherit fonts by default. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-variant-numeric: inherit;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Keep links consistent with the PrepAI theme */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Improve keyboard accessibility */
+:focus-visible {
+  outline: 2px solid rgba(33,23,71,0.75);
+  outline-offset: 3px;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

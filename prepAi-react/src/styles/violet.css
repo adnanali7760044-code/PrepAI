@@ -1,0 +1,290 @@
+/* PrepAI blush and violet theme. Loaded after liquid-glass.css.
+   Everything inside .editor-dark keeps the original black look. */
+
+:root {
+  --lg-bg:#E9CECA;
+  --lg-bg-2:#F6E9E8;
+  --lg-text:#211747;
+  --lg-text-2:#3a3068;
+  --lg-accent:#7862C7;
+  --lg-silver:#211747;
+  --lg-chrome-hi:#8A7DD0;
+  --page-gradient:linear-gradient(135deg,#E9CECA 0%,#E5CACF 22%,#D5C1E4 58%,#BDAFE0 100%);
+  --lg-surface:rgba(252,249,252,0.84);
+  --lg-surface-strong:rgba(252,249,252,0.9);
+  --lg-surface-dark:rgba(252,249,252,0.84);
+  --lg-surface-light:#F5F1FC;
+  --lg-surface-solid:#ffffff;
+  --lg-sheen:linear-gradient(#ffffff,#ffffff);
+  --lg-rim:none;
+  --lg-border:rgba(120,98,199,0.16);
+  --lg-border-strong:rgba(120,98,199,0.24);
+  --lg-inner:0 0 0 0 transparent;
+  --lg-shadow:0 1px 2px rgba(44,30,120,0.05),0 18px 40px -30px rgba(44,30,120,0.42);
+  --lg-shadow-lift:0 2px 4px rgba(44,30,120,0.06),0 28px 54px -30px rgba(44,30,120,0.5);
+  --lg-chrome:linear-gradient(180deg,#211747 0%,#2E2160 100%);
+  --lg-chrome-diag:linear-gradient(135deg,#CDB5D2 0%,#7862C7 72%);
+  --lg-btn:linear-gradient(100deg,#7A66C9 0%,#7862C7 55%);
+  --lg-btn-hover:linear-gradient(100deg,#6C57BC 0%,#604CB0 60%);
+}
+
+html {
+  background:#E9CECA;
+  color-scheme:light;
+}
+
+body {
+  background:#E9CECA;
+  color:#211747;
+}
+
+.liquid-bg {
+  inset:0 0 auto 0;
+  height:100vh;
+  background:var(--page-gradient);
+}
+
+:root .liquid-glass:not(.editor-dark, .editor-dark *) {
+  background:var(--lg-surface);
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
+  backdrop-filter:blur(18px) saturate(125%);
+  border-color:rgba(255,255,255,0.75);
+}
+
+:root .liquid-glass:not(.editor-dark, .editor-dark *)::before {
+  display:none;
+}
+
+:root .liquid-glass:not(.editor-dark, .editor-dark *)::after {
+  display:none;
+}
+
+:root .liquid-glass-border:not(.editor-dark, .editor-dark *)::after {
+  display:none;
+}
+
+:root .liquid-glass-button-secondary:not(.editor-dark, .editor-dark *)::after {
+  display:none;
+}
+
+:root .liquid-glass-light:not(.editor-dark, .editor-dark *),
+:root .liquid-glass .liquid-glass:not(.editor-dark, .editor-dark *) {
+  background:#F5F1FC;
+  border-color:rgba(120,98,199,0.14);
+  box-shadow:none;
+}
+
+:root .liquid-glass-nav:not(.editor-dark, .editor-dark *) {
+  background:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  border:0;
+  box-shadow:none;
+}
+
+:root .liquid-glass-hover:hover:not(.editor-dark, .editor-dark *) {
+  transform:translateY(-3px);
+  border-color:rgba(120,98,199,0.3);
+}
+
+:root .liquid-glass-hover:focus-visible:not(.editor-dark, .editor-dark *),
+:root .liquid-glass-button:focus-visible:not(.editor-dark, .editor-dark *),
+:root .liquid-glass-button-secondary:focus-visible:not(.editor-dark, .editor-dark *) {
+  outline-color:#211747;
+}
+
+:root .liquid-glass-active:not(.editor-dark, .editor-dark *),
+:root .liquid-glass .liquid-glass.liquid-glass-active:not(.editor-dark, .editor-dark *) {
+  background:linear-gradient(100deg,#7A66C9 0%,#7862C7 60%);
+  border-color:transparent;
+  color:#ffffff;
+  box-shadow:0 10px 20px -12px rgba(84,70,160,0.7);
+}
+
+:root .liquid-glass-active *:not(.editor-dark, .editor-dark *) {
+  color:#FFFFFF;
+}
+
+:root .liquid-chrome:not(.editor-dark, .editor-dark *) {
+  color:#FFFFFF;
+  border-color:transparent;
+  box-shadow:0 8px 18px -12px rgba(44,30,120,0.7);
+}
+
+:root .liquid-chrome .MuiSvgIcon-root:not(.editor-dark, .editor-dark *) {
+  color:#FFFFFF;
+}
+
+:root .liquid-glass-button:not(.editor-dark, .editor-dark *),
+:root .liquid-glass .liquid-glass-button:not(.editor-dark, .editor-dark *),
+:root .MuiButton-contained.MuiButton-colorPrimary:not(.Mui-disabled):not(.editor-dark, .editor-dark *) {
+  color:#FFFFFF;
+  border-color:transparent;
+  box-shadow:0 10px 20px -14px rgba(44,30,120,0.75);
+}
+
+:root .liquid-glass-button:hover:not(.editor-dark, .editor-dark *),
+:root .MuiButton-contained.MuiButton-colorPrimary:not(.Mui-disabled):hover:not(.editor-dark, .editor-dark *) {
+  border-color:transparent;
+  box-shadow:0 14px 24px -14px rgba(44,30,120,0.8);
+}
+
+:root .liquid-glass-button .MuiSvgIcon-root:not(.editor-dark, .editor-dark *) {
+  color:inherit;
+}
+
+:root .liquid-glass-button-secondary.Mui-disabled:not(.editor-dark, .editor-dark *) {
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+:root .liquid-glass-button.Mui-disabled:not(.editor-dark, .editor-dark *),
+:root .MuiButton-contained.Mui-disabled:not(.editor-dark, .editor-dark *) {
+  color:#3a3068;
+  background:#d9d0f3;
+  border-color:transparent;
+  box-shadow:none;
+}
+
+:root .liquid-glass-button-secondary:not(.editor-dark, .editor-dark *),
+:root .MuiButton-outlined.MuiButton-colorPrimary:not(.editor-dark, .editor-dark *),
+:root .MuiButton-outlined.MuiButton-colorInherit:not(.editor-dark, .editor-dark *) {
+  color:#211747;
+  background:#ffffff;
+  border-color:rgba(120,98,199,0.32);
+  box-shadow:none;
+}
+
+:root .liquid-glass-button-secondary:hover:not(.editor-dark, .editor-dark *),
+:root .MuiButton-outlined.MuiButton-colorPrimary:hover:not(.editor-dark, .editor-dark *),
+:root .MuiButton-outlined.MuiButton-colorInherit:hover:not(.editor-dark, .editor-dark *) {
+  background:#F5F1FC;
+  border-color:rgba(33,23,71,0.5);
+  box-shadow:none;
+}
+
+:root .liquid-glass-icon:not(.editor-dark, .editor-dark *) {
+  background:#ffffff;
+  border-color:rgba(120,98,199,0.2);
+  box-shadow:none;
+}
+
+:root .MuiOutlinedInput-root:not(.editor-dark, .editor-dark *),
+:root .liquid-glass-input:not(.editor-dark, .editor-dark *) {
+  background:#ffffff;
+  box-shadow:none;
+}
+
+:root .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline:not(.editor-dark, .editor-dark *) {
+  border-color:rgba(120,98,199,0.34);
+}
+
+:root .MuiOutlinedInput-root.Mui-focused:not(.editor-dark, .editor-dark *) {
+  box-shadow:0 0 0 4px rgba(33,23,71,0.1);
+}
+
+:root .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline:not(.editor-dark, .editor-dark *) {
+  border-color:#7862C7;
+}
+
+:root .MuiPopover-paper:not(.editor-dark, .editor-dark *),
+:root .MuiMenu-paper:not(.editor-dark, .editor-dark *),
+:root .MuiDialog-paper:not(.editor-dark, .editor-dark *) {
+  background:#ffffff;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  border-color:rgba(120,98,199,0.2);
+  box-shadow:0 30px 60px -30px rgba(44,30,120,0.5);
+}
+
+:root .MuiTooltip-tooltip:not(.editor-dark, .editor-dark *) {
+  color:#FFFFFF;
+  background:#211747;
+  border-color:transparent;
+}
+
+.hero-accent {
+  background:linear-gradient(95deg,#6A55BE 0%,#604CB0 70%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  font-style:italic;
+  padding:0 .08em .1em 0;
+}
+
+:root .option-selected:not(.editor-dark, .editor-dark *),
+:root .liquid-glass .liquid-glass.option-selected:not(.editor-dark, .editor-dark *) {
+  background:#ece6fd;
+  border:2px solid #7862C7;
+  box-shadow:0 10px 22px -18px rgba(44,30,120,0.7);
+}
+
+:root .MuiDrawer-paper:not(.editor-dark, .editor-dark *),
+:root .MuiDrawer-paper .liquid-glass-dark:not(.editor-dark, .editor-dark *) {
+  background:#ffffff;
+}
+
+:root :is(h1,h2,h3,h4,h5,h6),
+:root .liquid-chrome-text:not(.editor-dark, .editor-dark *),
+:root .lg-heading-font:not(.editor-dark, .editor-dark *) {
+  font-family:var(--font-heading);
+}
+
+/* Code editor: the original dark values */
+.editor-dark {
+  /* Palette */
+  --lg-bg: #050505;
+  --lg-bg-2: #090a0d;
+  --lg-text: #f5f5f7;
+  --lg-text-2: #a1a1aa;
+  --lg-silver: #c7cdd5;
+  --lg-chrome-hi: #f0f3f7;
+  --lg-accent: #a6b9d8;
+
+  /* Glass (very translucent: what is behind stays visible) */
+  --lg-surface: rgba(255, 255, 255, 0.03);
+  --lg-surface-strong: rgba(255, 255, 255, 0.05);
+  --lg-surface-dark: rgba(10, 10, 12, 0.28);
+  --lg-surface-light: rgba(255, 255, 255, 0.055);
+  --lg-surface-solid: rgba(14, 15, 18, 0.97); /* fallback without blur */
+
+  --lg-sheen: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.025) 38%,
+    rgba(255, 255, 255, 0) 68%
+  );
+  --lg-rim: linear-gradient(
+    172deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.14) 20%,
+    rgba(255, 255, 255, 0.035) 52%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+
+  --lg-border: rgba(255, 255, 255, 0.1);
+  --lg-border-strong: rgba(255, 255, 255, 0.18);
+  --lg-inner: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 -30px 50px -40px rgba(255, 255, 255, 0.08);
+  --lg-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.95), 0 2px 8px -4px rgba(0, 0, 0, 0.6);
+  --lg-shadow-lift: 0 34px 70px -30px rgba(0, 0, 0, 1), 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 40px -20px rgba(255, 255, 255, 0.18);
+
+  --lg-blur: 20px;
+  --lg-blur-strong: 34px;
+  --lg-saturate: 125%;
+
+  /* Metal */
+  --lg-chrome: linear-gradient(180deg, #ffffff 0%, #e4e8ee 30%, #9aa1ab 62%, #4b4f57 100%);
+  --lg-chrome-diag: linear-gradient(135deg, #f7f9fc 0%, #c7cdd5 34%, #6e747e 70%, #2b2e34 100%);
+  --lg-btn: linear-gradient(100deg, #646974 0%, #3f434b 42%, #24262b 100%);
+  --lg-btn-hover: linear-gradient(100deg, #757b87 0%, #4a4e57 42%, #2b2e34 100%);
+
+  --lg-ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  color-scheme: dark;
+}
+
+:root .liquid-glass.editor-dark {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 42%), #0b0c0e;
+  border-color: rgba(0, 0, 0, 0.6);
+}

@@ -1,0 +1,9 @@
+node_modules/
+prepAi-react/node_modules/
+prepAi-react/dist/
+.env
+.env.*
+!.env.example
+prepAi-react/.env
+prepAi-react/.env.*
+!prepAi-react/.env.example
