@@ -169,6 +169,9 @@ app.all("/{*splat}", (req, res, next) => {
 // ==================== ERROR HANDLER ====================
 
 app.use((err, req, res, next) => {
+        if (res.headersSent) {
+        return next(err);
+    }
     const statusCode = err.statusCode || 500;
     const message = err.message || "Something went wrong!";
 
