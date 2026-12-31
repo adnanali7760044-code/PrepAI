@@ -19,6 +19,74 @@ import useReveal from "../../../hooks/useReveal";
 
 const highlights = ["Skill development", "AI-assisted learning", "Placement focused"];
 
+const projectGuide = "Prof. Farzana K";
+
+const teamMembers = [
+  { initials: "MA", name: "Mohd Shoeib Ali", usn: "3GN24CS086" },
+  { initials: "MS", name: "Mohammed Abdul Sabeel", usn: "3GN24CS067" },
+  { initials: "MF", name: "Mohammed Faisal", usn: "3GN24CS073" },
+  { initials: "MB", name: "Mirza Ayaan Baig", usn: "3GN24CS065" },
+];
+
+/* ---------- Project guide and team, shown below the college name ---------- */
+
+function ProjectTeam() {
+  return (
+    <Box component="section" aria-label="Project guide and team" sx={{ textAlign: "center" }}>
+      <Typography sx={{ fontSize: { xs: "0.95rem", sm: "1.1rem" }, color: colors.text }}>
+        Guided by <Box component="strong" sx={{ fontWeight: 700 }}>{projectGuide}</Box>
+      </Typography>
+      <Typography component="h3" className="liquid-chrome-text" sx={{ mt: 1.5, fontSize: { xs: "1.25rem", sm: "1.5rem" }, fontWeight: 500 }}>
+        Project Team
+      </Typography>
+
+      <Box
+        sx={{
+          mt: 1.5,
+          display: "grid",
+          gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "repeat(2, minmax(0, 1fr))", lg: "repeat(4, minmax(0, 1fr))" },
+          gap: 1.5,
+        }}
+      >
+        {teamMembers.map((member) => (
+          <Stack
+            key={member.usn}
+            direction="row"
+            spacing={1}
+            className="liquid-glass liquid-glass-light"
+            sx={{ alignItems: "center", p: 1, borderRadius: "999px", textAlign: "left", minWidth: 0 }}
+          >
+            <Box
+              sx={{
+                width: 40,
+                height: 40,
+                flexShrink: 0,
+                borderRadius: "50%",
+                display: "grid",
+                placeItems: "center",
+                bgcolor: colors.accent,
+                color: "#FFFFFF",
+                fontSize: "0.85rem",
+                fontWeight: 700,
+              }}
+            >
+              {member.initials}
+            </Box>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography sx={{ fontSize: "0.82rem", fontWeight: 600, lineHeight: 1.3, color: colors.text }}>
+                {member.name}
+              </Typography>
+              <Typography sx={{ fontSize: "0.76rem", color: colors.textSecondary }}>
+                USN: {member.usn}
+              </Typography>
+            </Box>
+          </Stack>
+        ))}
+      </Box>
+    </Box>
+  );
+}
+
 /* ---------- Small illustrations: each feature card gets its own ---------- */
 
 function ScoreRing({ value = 80 }) {
@@ -318,6 +386,9 @@ export default function Home() {
           </Typography>
         </Box>
       </Box>
+
+      {/* PROJECT GUIDE AND TEAM */}
+      <ProjectTeam />
 
       {/* HERO */}
       <Box component="section" sx={{ position: "relative", pt: { xs: 4, md: 5 }, textAlign: "center" }}>

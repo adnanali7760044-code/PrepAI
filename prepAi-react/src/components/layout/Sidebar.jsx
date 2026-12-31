@@ -14,6 +14,9 @@ import { bottomNav, sidebarSections } from "./navConfig";
 export const SIDEBAR_WIDTH = 264;
 export const SIDEBAR_COLLAPSED_WIDTH = 84;
 
+// Project Team is now shown on the home page, so it is hidden from the sidebar.
+const isVisible = (item) => item.action !== "team";
+
 function Brand({ collapsed, onNavigate }) {
   return (
     <Box
@@ -60,7 +63,7 @@ function Brand({ collapsed, onNavigate }) {
   );
 }
 
-// One row of the sidebar: a link, or a button for actions like Project Team.
+// One row of the sidebar: a link, or a button for actions like Log out.
 function NavItem({ item, active, collapsed, onClick, tone }) {
   const Icon = item.icon;
   const isLink = Boolean(item.path) && !item.action;
@@ -164,20 +167,12 @@ export default function Sidebar({
   collapsed = false,
   isAuthenticated,
   onToggleCollapse,
-  onOpenTeam,
   onLogout,
   onNavigate,
   onClose,
   variant = "fixed",
 }) {
   const { pathname } = useLocation();
-
-  const handleItem = (item) => (event) => {
-    if (item.action === "team") {
-      onOpenTeam?.(event);
-    }
-    onNavigate?.();
-  };
 
   return (
     <Box
@@ -218,7 +213,9 @@ export default function Sidebar({
       <Box sx={{ flex: 1, overflowY: "auto", overflowX: "hidden", mx: -0.5, px: 0.5, pl: collapsed ? 0.5 : 1.25 }}>
         {sidebarSections.map((section) => {
           // Guests see every module too; protected pages ask them to log in.
-          const items = section.items;
+          const items = section.items.filter(isVisible);
+          // Skip the heading if a section has nothing left to show.
+          if (items.length === 0) return null;
           return (
             <Box key={section.title} component="section" aria-label={section.title}>
               <SectionTitle collapsed={collapsed}>{section.title}</SectionTitle>
@@ -229,7 +226,7 @@ export default function Sidebar({
                     item={item}
                     active={item.match(pathname)}
                     collapsed={collapsed}
-                    onClick={handleItem(item)}
+                    onClick={onNavigate}
                   />
                 ))}
               </Stack>
@@ -243,13 +240,13 @@ export default function Sidebar({
         <Stack spacing={0.35}>
           {isAuthenticated ? (
             <>
-              {bottomNav.map((item) => (
+              {bottomNav.filter(isVisible).map((item) => (
                 <NavItem
                   key={item.label}
                   item={item}
                   active={item.match(pathname)}
                   collapsed={collapsed}
-                  onClick={handleItem(item)}
+                  onClick={onNavigate}
                 />
               ))}
               <NavItem
